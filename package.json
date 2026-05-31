@@ -1,0 +1,64 @@
+{
+  "name": "ANIMAL-ADOPT",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1",
+    "build": "npx rimraf resources mta_archives && mbt build --mtar archive",
+    "start": "cds-serve",
+    "watch-adopter": "cds watch --open sap.capire.adopter/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "cds": {
+    "requires": {
+      "[development]": {
+        "auth": {
+          "kind": "mocked",
+          "users": {
+            "user1": {
+              "attr": {
+                "name": "Ramesh Sharma"
+              },
+              "roles": [
+                "Adopter"
+              ]
+            },
+            "user2": {
+              "roles": [
+                "Adopter"
+              ]
+            },
+            "user3": {
+              "roles": [
+                "Admin"
+              ],
+              "password": "initial"
+            }
+          }
+        }
+      },
+      "[production]": {
+        "db": "hana",
+        "auth": "xsuaa"
+      },
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
+    }
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/adopter"
+  ]
+}

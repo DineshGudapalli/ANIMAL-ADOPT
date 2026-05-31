@@ -1,0 +1,4 @@
+code,name,criticality
+H,Healthy,1
+RA,RequireAttention,2
+C,Critical,3
